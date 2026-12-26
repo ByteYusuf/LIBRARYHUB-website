@@ -599,3 +599,51 @@
     flex: 1 1 100%;
   }
 }
+
+/* Fix custom dropdown readability in light mode */
+.custom-select-menu {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e5e0d8);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.custom-select-option {
+  color: var(--text-primary, #1f1d1a);
+  background: transparent;
+}
+
+.custom-select-option:hover,
+.custom-select-option:focus {
+  background: rgba(245, 166, 35, 0.16);
+  color: var(--text-primary, #1f1d1a);
+}
+
+.custom-select-option.selected {
+  background: #f5a623;
+  color: #1f1d1a;
+  font-weight: 600;
+}
+
+/* Keep dark background if dark mode class or attribute is active */
+body.dark-mode .custom-select-menu,
+[data-theme="dark"] .custom-select-menu {
+  background: #1c1917;
+  border-color: #3a342e;
+}
+
+body.dark-mode .custom-select-option,
+[data-theme="dark"] .custom-select-option {
+  color: #f5f5f4;
+}
+
+body.dark-mode .custom-select-option:hover,
+[data-theme="dark"] .custom-select-option:hover {
+  background: rgba(245, 166, 35, 0.2);
+  color: #f5f5f4;
+}
+
+body.dark-mode .custom-select-option.selected,
+[data-theme="dark"] .custom-select-option.selected {
+  background: #f5a623;
+  color: #1c1917;
+}
