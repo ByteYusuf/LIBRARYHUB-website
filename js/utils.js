@@ -278,3 +278,50 @@ document.addEventListener('click', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
   initCustomSelects();
 });
+
+function setActiveSidebarLink() {
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  const currentStatus = (params.get('status') || '').trim().toLowerCase();
+
+  const navLinks = document.querySelectorAll('.sidebar a[href], .nav-links a[href], aside a[href]');
+  if (!navLinks.length) return;
+
+  // Clear any hardcoded active classes first
+  navLinks.forEach((link) => link.classList.remove('active'));
+
+  let matched = null;
+
+  navLinks.forEach((link) => {
+    const rawHref = link.getAttribute('href');
+    if (!rawHref || rawHref === '#') return;
+
+    const url = new URL(rawHref, window.location.origin);
+    const linkPath = url.pathname.toLowerCase();
+    const linkStatus = (url.searchParams.get('status') || '').trim().toLowerCase();
+
+    // Match library.html with ?status=... (Currently Reading, Available, Borrowed)
+    if (path.endsWith('library.html') && linkPath.endsWith('library.html')) {
+      if (currentStatus && linkStatus === currentStatus) {
+        matched = link;
+      } else if (!currentStatus && !linkStatus && !matched) {
+        // Default to "My Library" when no ?status filter is in the URL
+        matched = link;
+      }
+      return;
+    }
+
+    // Match all other pages (index.html, add-book.html, settings.html, etc.)
+    if (linkPath === path || (path.endsWith('/') && linkPath.endsWith('index.html'))) {
+      matched = link;
+    }
+  });
+
+  if (matched) {
+    matched.classList.add('active');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setActiveSidebarLink();
+});
