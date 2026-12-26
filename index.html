@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIBRARYHUB — Digital Library Management</title>
+
+  <!-- Custom SVG Favicon (Amber Open Book) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F4A236'/%3E%3Cpath d='M8 9.5C8 8.67 8.67 8 9.5 8H14a2 2 0 0 1 2 2v13.5a1.5 1.5 0 0 0-1.5-1.5H9.5A1.5 1.5 0 0 1 8 20.5V9.5Zm16 0C24 8.67 23.33 8 22.5 8H18a2 2 0 0 0-2 2v13.5a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 0 1.5-1.5V9.5Z' fill='%23FFFFFF'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Fraunces (Editorial Display) + Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">
+            <i data-lucide="book-open"></i>
+          </div>
+          <span class="brand-text">LIBRARY<span>HUB</span></span>
+        </a>
+        <button class="icon-btn sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item active">
+          <i data-lucide="home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="library.html" class="nav-item">
+          <i data-lucide="library"></i>
+          <span>My Library</span>
+        </a>
+        <a href="library.html?filter=all" class="nav-item">
+          <i data-lucide="book-marked"></i>
+          <span>All Books</span>
+        </a>
+        <a href="add-book.html" class="nav-item">
+          <i data-lucide="plus-circle"></i>
+          <span>Add New Book</span>
+        </a>
+        <a href="library.html?status=Currently+Reading" class="nav-item">
+          <i data-lucide="glasses"></i>
+          <span>Currently Reading</span>
+        </a>
+        <a href="library.html?status=Available" class="nav-item">
+          <i data-lucide="check-circle-2"></i>
+          <span>Available Books</span>
+        </a>
+        <a href="library.html?status=Borrowed" class="nav-item">
+          <i data-lucide="bookmark-check"></i>
+          <span>Borrowed Books</span>
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a href="settings.html" class="nav-item">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <!-- Dark / Light Mode Switch -->
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <div class="theme-toggle-left">
+            <i data-lucide="moon" class="icon-moon"></i>
+            <i data-lucide="sun" class="icon-sun"></i>
+            <span id="themeLabel">Dark Mode</span>
+          </div>
+          <div class="toggle-track">
+            <div class="toggle-thumb"></div>
+          </div>
+        </button>
+
+        <button class="nav-item logout-btn" id="logoutBtn">
+          <i data-lucide="log-out"></i>
+          <span>Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle-btn" id="menuToggleBtn" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+
+          <div class="search-bar">
+            <i data-lucide="search" class="search-icon"></i>
+            <input
+              type="text"
+              id="globalSearch"
+              placeholder="Search name of the book or author..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-btn" id="quickThemeBtn" aria-label="Switch theme" title="Toggle Dark/Light Mode">
+            <i data-lucide="moon" class="icon-moon"></i>
+            <i data-lucide="sun" class="icon-sun"></i>
+          </button>
+
+          <button class="icon-btn notification-btn" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+
+          <div class="profile-dropdown-wrapper">
+            <button class="profile-trigger" id="profileTrigger">
+              <img
+                src="https://api.dicebear.com/9.x/notionists/svg?seed=Yusuf&backgroundColor=fbe8ca"
+                alt="User Avatar"
+                class="avatar"
+              />
+              <div class="profile-info">
+                <span class="profile-greeting">Welcome back</span>
+                <span class="profile-name" id="displayUserName">Yusuf</span>
+              </div>
+              <i data-lucide="chevron-down" class="chevron-icon"></i>
+            </button>
+
+            <div class="dropdown-menu" id="profileDropdown">
+              <a href="settings.html" class="dropdown-item">
+                <i data-lucide="user"></i> Profile & Settings
+              </a>
+              <a href="add-book.html" class="dropdown-item">
+                <i data-lucide="plus"></i> Quick Add Book
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item text-danger" id="dropdownLogoutBtn">
+                <i data-lucide="log-out"></i> Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Dashboard Content -->
+      <main class="dashboard-content">
+        <!-- Category Pill Filter Bar -->
+        <section class="category-pills" aria-label="Filter by category">
+          <button class="pill active" data-category="All">All</button>
+          <button class="pill" data-category="Fiction">Fiction</button>
+          <button class="pill" data-category="Technology">Technology</button>
+          <button class="pill" data-category="Science">Science</button>
+          <button class="pill" data-category="Business">Business</button>
+          <button class="pill" data-category="Education">Education</button>
+          <button class="pill" data-category="History">History</button>
+          <button class="pill" data-category="Biography">Biography</button>
+          <button class="pill" data-category="Mystery">Mystery</button>
+          <button class="pill" data-category="Self-Development">Self-Development</button>
+        </section>
+
+        <!-- Dynamic Statistics Row -->
+        <section class="stats-grid" aria-label="Library statistics">
+          <div class="stat-card">
+            <div class="stat-icon amber"><i data-lucide="library"></i></div>
+            <div class="stat-details">
+              <span class="stat-value" id="statTotalBooks">0</span>
+              <span class="stat-label">Total Books</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon emerald"><i data-lucide="check-circle"></i></div>
+            <div class="stat-details">
+              <span class="stat-value" id="statAvailableBooks">0</span>
+              <span class="stat-label">Available</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue"><i data-lucide="book-open-check"></i></div>
+            <div class="stat-details">
+              <span class="stat-value" id="statReadingBooks">0</span>
+              <span class="stat-label">Currently Reading</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon rose"><i data-lucide="bookmark"></i></div>
+            <div class="stat-details">
+              <span class="stat-value" id="statBorrowedBooks">0</span>
+              <span class="stat-label">Borrowed</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hero Bookshelf Section -->
+        <section class="hero-shelf-section">
+          <div class="hero-shelf-card">
+            <div class="hero-shelf-text">
+              <h1 class="section-display-title">POPULAR<br />BESTSELLERS</h1>
+              <p class="section-subtitle">
+                Curated picks from your personal digital library. Ready to dive into your next great read?
+              </p>
+              <div class="hero-actions">
+                <a href="library.html" class="btn btn-primary">View Full Library</a>
+                <a href="add-book.html" class="btn btn-ghost">
+                  <i data-lucide="plus"></i> Add Book
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-books-stage">
+              <div class="shelf-books-row">
+                <a href="library.html" class="featured-book-cover">
+                  <img
+                    src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80"
+                    alt="Book cover"
+                  />
+                </a>
+                <a href="library.html" class="featured-book-cover">
+                  <img
+                    src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80"
+                    alt="Book cover"
+                  />
+                </a>
+                <a href="library.html" class="featured-book-cover">
+                  <img
+                    src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=400&q=80"
+                    alt="Book cover"
+                  />
+                </a>
+              </div>
+              <!-- Subtle 3D shelf ledge -->
+              <div class="shelf-ledge"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Book Grid Section -->
+        <section class="library-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-display-title sm">MY COLLECTION</h2>
+              <p class="section-subtitle">Browse, manage status, or edit books in your personal library.</p>
+            </div>
+            <a href="library.html" class="view-all-link">
+              View all <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="books-grid" id="dashboardBooksGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

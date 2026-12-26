@@ -1,0 +1,149 @@
+@media (max-width: 1120px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-shelf-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 28px 24px;
+  }
+
+  .section-subtitle {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+}
+
+/* Tablet & Mobile: show X button inside sidebar drawer & fix topbar wrapping */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 285px;
+    max-width: 85vw;
+  }
+
+  .sidebar-close-btn {
+    display: grid;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .topbar-left {
+    display: contents;
+  }
+
+  .menu-toggle-btn {
+    order: 1;
+  }
+
+  .topbar-right {
+    order: 2;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  /* Put search bar cleanly on its own full-width row */
+  .search-bar {
+    order: 3;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .dashboard-content {
+    padding: 18px 16px 40px;
+    gap: 20px;
+  }
+
+  .profile-info {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+  }
+
+  .hero-shelf-card {
+    padding: 24px 16px;
+  }
+
+  .hero-shelf-text {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .section-display-title {
+    font-size: 1.65rem;
+    word-wrap: break-word;
+  }
+
+  .section-subtitle {
+    font-size: 0.86rem;
+    max-width: 100%;
+  }
+
+  .featured-book-cover {
+    width: 92px;
+    height: 136px;
+  }
+
+  .shelf-books-row {
+    gap: 10px;
+    padding: 0;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .book-cover-wrapper {
+    height: 180px;
+  }
+
+  .book-info {
+    padding: 12px;
+  }
+
+  .book-title {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+}

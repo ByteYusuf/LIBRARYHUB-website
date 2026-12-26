@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Details — LIBRARYHUB</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F4A236'/%3E%3Cpath d='M8 9.5C8 8.67 8.67 8 9.5 8H14a2 2 0 0 1 2 2v13.5a1.5 1.5 0 0 0-1.5-1.5H9.5A1.5 1.5 0 0 1 8 20.5V9.5Zm16 0C24 8.67 23.33 8 22.5 8H18a2 2 0 0 0-2 2v13.5a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 0 1.5-1.5V9.5Z' fill='%23FFFFFF'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <div class="brand-icon"><i data-lucide="book-open"></i></div>
+          <span class="brand-text">LIBRARY<span>HUB</span></span>
+        </a>
+        <button class="icon-btn sidebar-close-btn" id="sidebarCloseBtn"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><i data-lucide="home"></i><span>Dashboard</span></a>
+        <a href="library.html" class="nav-item"><i data-lucide="library"></i><span>My Library</span></a>
+        <a href="add-book.html" class="nav-item"><i data-lucide="plus-circle"></i><span>Add New Book</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="themeToggle">
+          <div class="theme-toggle-left">
+            <i data-lucide="moon" class="icon-moon"></i>
+            <i data-lucide="sun" class="icon-sun"></i>
+            <span id="themeLabel">Dark Mode</span>
+          </div>
+          <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </button>
+        <button class="nav-item logout-btn" id="logoutBtn"><i data-lucide="log-out"></i><span>Log out</span></button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle-btn" id="menuToggleBtn"><i data-lucide="menu"></i></button>
+          <a href="library.html" class="view-all-link"><i data-lucide="arrow-left"></i> Back to Library</a>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="quickThemeBtn">
+            <i data-lucide="moon" class="icon-moon"></i>
+            <i data-lucide="sun" class="icon-sun"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div id="bookDetailsContainer"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/book-details.js"></script>
+</body>
+</html>

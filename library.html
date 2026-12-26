@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Library — LIBRARYHUB</title>
+
+  <!-- Custom SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F4A236'/%3E%3Cpath d='M8 9.5C8 8.67 8.67 8 9.5 8H14a2 2 0 0 1 2 2v13.5a1.5 1.5 0 0 0-1.5-1.5H9.5A1.5 1.5 0 0 1 8 20.5V9.5Zm16 0C24 8.67 23.33 8 22.5 8H18a2 2 0 0 0-2 2v13.5a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 0 1.5-1.5V9.5Z' fill='%23FFFFFF'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <style>
+    .filter-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-toolbar .form-control {
+      width: auto;
+      min-width: 170px;
+      flex: 1;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <div class="brand-icon"><i data-lucide="book-open"></i></div>
+          <span class="brand-text">LIBRARY<span>HUB</span></span>
+        </a>
+        <button class="icon-btn sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">
+          <i data-lucide="home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="library.html" class="nav-item active">
+          <i data-lucide="library"></i>
+          <span>My Library</span>
+        </a>
+        <a href="library.html?filter=all" class="nav-item">
+          <i data-lucide="book-marked"></i>
+          <span>All Books</span>
+        </a>
+        <a href="add-book.html" class="nav-item">
+          <i data-lucide="plus-circle"></i>
+          <span>Add New Book</span>
+        </a>
+        <a href="library.html?status=Currently+Reading" class="nav-item">
+          <i data-lucide="glasses"></i>
+          <span>Currently Reading</span>
+        </a>
+        <a href="library.html?status=Available" class="nav-item">
+          <i data-lucide="check-circle-2"></i>
+          <span>Available Books</span>
+        </a>
+        <a href="library.html?status=Borrowed" class="nav-item">
+          <i data-lucide="bookmark-check"></i>
+          <span>Borrowed Books</span>
+        </a>
+        <div class="nav-divider"></div>
+        <a href="settings.html" class="nav-item">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <div class="theme-toggle-left">
+            <i data-lucide="moon" class="icon-moon"></i>
+            <i data-lucide="sun" class="icon-sun"></i>
+            <span id="themeLabel">Dark Mode</span>
+          </div>
+          <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </button>
+        <button class="nav-item logout-btn" id="logoutBtn">
+          <i data-lucide="log-out"></i>
+          <span>Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle-btn" id="menuToggleBtn" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="search-bar">
+            <i data-lucide="search" class="search-icon"></i>
+            <input
+              type="text"
+              id="librarySearch"
+              placeholder="Search by book title or author..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-btn" id="quickThemeBtn" aria-label="Switch theme" title="Toggle Dark/Light Mode">
+            <i data-lucide="moon" class="icon-moon"></i>
+            <i data-lucide="sun" class="icon-sun"></i>
+          </button>
+
+          <div class="profile-dropdown-wrapper">
+            <button class="profile-trigger" id="profileTrigger">
+              <img
+                src="https://api.dicebear.com/9.x/notionists/svg?seed=User&backgroundColor=fbe8ca"
+                alt="User Avatar"
+                class="avatar"
+              />
+              <div class="profile-info">
+                <span class="profile-greeting">Welcome back</span>
+                <span class="profile-name" id="displayUserName">User</span>
+              </div>
+              <i data-lucide="chevron-down" class="chevron-icon"></i>
+            </button>
+            <div class="dropdown-menu" id="profileDropdown">
+              <a href="add-book.html" class="dropdown-item">
+                <i data-lucide="plus"></i> Quick Add Book
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item text-danger" id="dropdownLogoutBtn">
+                <i data-lucide="log-out"></i> Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="section-header" style="margin-bottom: 0;">
+          <div>
+            <h1 class="section-display-title sm" id="libraryPageTitle">My Library</h1>
+            <p class="section-subtitle">Search, filter, and organize your entire personal book collection.</p>
+          </div>
+          <a href="add-book.html" class="btn btn-primary">
+            <i data-lucide="plus"></i> Add New Book
+          </a>
+        </div>
+
+        <!-- Search, Filter & Sort Toolbar -->
+        <section class="filter-toolbar" aria-label="Filter and sort books">
+          <select id="categoryFilter" class="form-control" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Non-Fiction">Non-Fiction</option>
+            <option value="Technology">Technology</option>
+            <option value="Science">Science</option>
+            <option value="Business">Business</option>
+            <option value="Education">Education</option>
+            <option value="History">History</option>
+            <option value="Romance">Romance</option>
+            <option value="Biography">Biography</option>
+            <option value="Mystery">Mystery</option>
+            <option value="Self-Development">Self-Development</option>
+          </select>
+
+          <select id="statusFilter" class="form-control" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Available">Available</option>
+            <option value="Currently Reading">Currently Reading</option>
+            <option value="Borrowed">Borrowed</option>
+            <option value="Completed">Completed</option>
+          </select>
+
+          <select id="sortSelect" class="form-control" aria-label="Sort books">
+            <option value="newest-added">Sort: Recently Added</option>
+            <option value="oldest-added">Sort: Oldest Added</option>
+            <option value="title-asc">Sort: Title (A–Z)</option>
+            <option value="title-desc">Sort: Title (Z–A)</option>
+            <option value="year-desc">Sort: Newest Publication</option>
+            <option value="year-asc">Sort: Oldest Publication</option>
+          </select>
+
+          <button type="button" id="clearFiltersBtn" class="btn btn-ghost">
+            <i data-lucide="rotate-ccw"></i> Clear Filters
+          </button>
+        </section>
+
+        <div class="results-meta">
+          <span id="resultsCount">Showing 0 books</span>
+        </div>
+
+        <!-- Books Grid -->
+        <section class="books-grid" id="libraryBooksGrid"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/library.js"></script>
+</body>
+</html>
